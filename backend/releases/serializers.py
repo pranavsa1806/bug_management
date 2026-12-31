@@ -7,3 +7,5 @@ class ReleaseSerializer(serializers.ModelSerializer):
     class Meta:
         model = Release
         fields = '__all__'
+
+        read_only_fields = ['created_by', 'created_at']
