@@ -67,12 +67,43 @@ class BugDetailView(RetrieveUpdateDestroyAPIView):
 
     def perform_update(self, serializer):
 
-        old_status = serializer.instance.status
-        old_assignee = serializer.instance.assigned_to
+        old_bug = serializer.instance
+
+        old_title = old_bug.title
+        old_description = old_bug.description
+        old_severity = old_bug.severity
+        old_status = old_bug.status
+        old_assignee = old_bug.assigned_to
 
         bug = serializer.save()
 
-        # Record status changes
+        if old_title != bug.title:
+
+            BugActivity.objects.create(
+                bug=bug,
+                performed_by=self.request.user,
+                action="TITLE_UPDATED",
+                details=f"Title changed from '{old_title}' to '{bug.title}'."
+            )
+
+        if old_description != bug.description:
+
+            BugActivity.objects.create(
+                bug=bug,
+                performed_by=self.request.user,
+                action="DESCRIPTION_UPDATED",
+                details="Bug description was updated."
+            )
+
+        if old_severity != bug.severity:
+
+            BugActivity.objects.create(
+                bug=bug,
+                performed_by=self.request.user,
+                action="SEVERITY_UPDATED",
+                details=f"Severity changed from {old_severity} to {bug.severity}."
+            )
+
         if old_status != bug.status:
 
             BugActivity.objects.create(
@@ -82,7 +113,6 @@ class BugDetailView(RetrieveUpdateDestroyAPIView):
                 details=f"Status changed from {old_status} to {bug.status}."
             )
 
-        # Record assignment changes
         if old_assignee != bug.assigned_to:
 
             if old_assignee is None and bug.assigned_to is not None:
@@ -109,6 +139,25 @@ class BugDetailView(RetrieveUpdateDestroyAPIView):
                 action=action,
                 details=details
             )
+
+
+    def perform_destroy(self, instance):
+
+        # Store bug details before deletion
+        bug_title = instance.title
+        bug_id = instance.id
+
+        # Record deletion activity
+        BugActivity.objects.create(
+            bug=instance,
+            performed_by=self.request.user,
+            action="BUG_DELETED",
+            details=f"Bug '{bug_title}' (ID: {bug_id}) was deleted."
+        )
+
+        # Delete the bug
+        instance.delete()
+
 
 
 class BugActivityListView(ListAPIView):

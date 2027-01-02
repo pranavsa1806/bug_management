@@ -61,11 +61,14 @@ class Bug(models.Model):
         return self.title
 
 
+
 class BugActivity(models.Model):
 
     bug = models.ForeignKey(
         Bug,
-        on_delete=models.CASCADE,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name='activities'
     )
 
@@ -81,4 +84,7 @@ class BugActivity(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.bug.title} - {self.action}"
+        if self.bug:
+            return f"{self.bug.title} - {self.action}"
+
+        return f"Deleted Bug - {self.action}"
