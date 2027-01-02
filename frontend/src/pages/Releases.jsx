@@ -1,14 +1,21 @@
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import api from '../services/api';
 import CreateRelease from '../components/CreateRelease';
+import EditRelease from '../components/EditRelease';
+import { AuthContext } from '../context/AuthContext';
 
 function Releases() {
+
+    const { user } = useContext(AuthContext);
+
+    const isAdmin = user?.role === 'ADMIN';
 
     const [releases, setReleases] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     const [refreshKey, setRefreshKey] = useState(0);
+    const [editingRelease, setEditingRelease] = useState(null);
 
     useEffect(() => {
 
@@ -19,7 +26,6 @@ function Releases() {
                 setError('');
 
                 const response = await api.get('releases/');
-
                 setReleases(response.data);
 
             } catch (error) {
@@ -35,16 +41,59 @@ function Releases() {
 
     }, [refreshKey]);
 
+    const handleReleaseUpdated = (updatedRelease) => {
+
+        setReleases((currentReleases) =>
+            currentReleases.map((release) =>
+                release.id === updatedRelease.id
+                    ? updatedRelease
+                    : release
+            )
+        );
+
+        setEditingRelease(null);
+    };
+
+    const handleDeleteRelease = async (releaseId) => {
+
+        const confirmed = window.confirm(
+            'Are you sure you want to delete this release?'
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        try {
+
+            await api.delete(`releases/${releaseId}/`);
+
+            setReleases((currentReleases) =>
+                currentReleases.filter(
+                    (release) => release.id !== releaseId
+                )
+            );
+
+        } catch (error) {
+
+            console.error('Error deleting release:', error);
+            setError('Unable to delete release.');
+
+        }
+    };
+
     return (
         <div>
 
             <h1>Releases</h1>
 
-            <CreateRelease
-                onReleaseCreated={() => {
-                    setRefreshKey((current) => current + 1);
-                }}
-            />
+            {isAdmin && (
+                <CreateRelease
+                    onReleaseCreated={() => {
+                        setRefreshKey((current) => current + 1);
+                    }}
+                />
+            )}
 
             <hr />
 
@@ -63,13 +112,45 @@ function Releases() {
 
                         <div key={release.id}>
 
-                            <h3>Version: {release.version}</h3>
+                            {editingRelease?.id === release.id && isAdmin ? (
 
-                            <p>Description: {release.description}</p>
+                                <EditRelease
+                                    release={release}
+                                    onReleaseUpdated={handleReleaseUpdated}
+                                    onCancel={() => setEditingRelease(null)}
+                                />
 
-                            <p>Release Date: {release.release_date}</p>
+                            ) : (
 
-                            <p>Status: {release.status}</p>
+                                <div>
+
+                                    <h3>Version: {release.version}</h3>
+
+                                    <p>Description: {release.description}</p>
+
+                                    <p>Release Date: {release.release_date}</p>
+
+                                    <p>Status: {release.status}</p>
+
+                                    {isAdmin && (
+                                        <>
+                                            <button
+                                                onClick={() => setEditingRelease(release)}
+                                            >
+                                                Edit Release
+                                            </button>
+
+                                            <button
+                                                onClick={() => handleDeleteRelease(release.id)}
+                                            >
+                                                Delete Release
+                                            </button>
+                                        </>
+                                    )}
+
+                                </div>
+
+                            )}
 
                             <hr />
 
