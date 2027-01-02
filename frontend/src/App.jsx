@@ -8,6 +8,7 @@ import Dashboard from './pages/Dashboard';
 import Bugs from './pages/Bugs';
 import Releases from './pages/Releases';
 import Users from './pages/Users';
+import BugDetails from './components/BugDetails';
 
 function App() {
 
@@ -42,6 +43,8 @@ function App() {
         </ProtectedRoute>
     }
 />
+
+<Route path="/bugs/:id" element={<BugDetails />} />
             </Route>
 
         </Routes>
