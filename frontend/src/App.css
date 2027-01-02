@@ -1,0 +1,278 @@
+
+/* Main Application Layout */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: #171717;
+    color: #ffffff;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px;
+    margin-bottom: 55px;
+}
+
+.logo-icon {
+    width: 38px;
+    height: 38px;
+    background: #ffffff;
+    color: #171717;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-logo h2 {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.sidebar-label {
+    color: #858585;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    padding-left: 12px;
+    margin-bottom: 15px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px;
+    color: #a3a3a3;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+.nav-link:hover {
+    background: #292929;
+    color: #ffffff;
+}
+
+.nav-link.active {
+    background: #ffffff;
+    color: #171717;
+    font-weight: 600;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.sidebar-version {
+    color: #737373;
+    font-size: 11px;
+    padding: 20px 12px 0;
+}
+
+/* Main Section */
+
+.main-section {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Navbar */
+
+.navbar {
+    height: 90px;
+    background: #ffffff;
+    border-bottom: 1px solid #eaeaea;
+    padding: 0 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-title h2 {
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.navbar-title p {
+    color: #888888;
+    font-size: 12px;
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+/* Search */
+
+.navbar-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f5f5f5;
+    padding: 11px 13px;
+    border-radius: 8px;
+    color: #777777;
+    width: 260px;
+}
+
+.navbar-search input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font-size: 12px;
+}
+
+.navbar-search span {
+    font-size: 11px;
+    color: #999999;
+    white-space: nowrap;
+}
+
+/* Notifications */
+
+.notification-button {
+    position: relative;
+    background: transparent;
+    border: none;
+    color: #555555;
+    display: flex;
+    align-items: center;
+}
+
+.notification-dot {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    background: #e54848;
+    border-radius: 50%;
+    top: 0;
+    right: 0;
+}
+
+/* Profile */
+
+.navbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-avatar {
+    width: 38px;
+    height: 38px;
+    background: #171717;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profile-info h4 {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.profile-info p {
+    font-size: 10px;
+    color: #888888;
+}
+
+/* Main Content */
+
+.main-content {
+    padding: 35px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 210px;
+    }
+
+    .navbar {
+        padding: 0 20px;
+    }
+
+    .navbar-search {
+        width: 190px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        width: 70px;
+        padding: 20px 10px;
+    }
+
+    .sidebar-logo {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .sidebar-logo h2,
+    .sidebar-label,
+    .nav-link span,
+    .sidebar-version {
+        display: none;
+    }
+
+    .nav-link {
+        justify-content: center;
+        padding: 13px 5px;
+    }
+
+    .navbar {
+        padding: 0 15px;
+    }
+
+    .navbar-search,
+    .profile-info,
+    .navbar-profile > svg {
+        display: none;
+    }
+
+    .navbar-actions {
+        gap: 15px;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+}
