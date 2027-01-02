@@ -1,7 +1,19 @@
+import { useContext } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-import { Search, Bell, ChevronDown } from 'lucide-react';
+import { Search, Bell, LogOut } from 'lucide-react';
+
+import { AuthContext } from '../context/AuthContext';
 
 function Navbar() {
+
+    const { user, logout } = useContext(AuthContext);
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        logout();
+        navigate('/login', { replace: true });
+    };
 
     return (
         <header className="navbar">
@@ -37,17 +49,25 @@ function Navbar() {
                 <div className="navbar-profile">
 
                     <div className="profile-avatar">
-                        A
+                        {user?.username?.charAt(0).toUpperCase()}
                     </div>
 
                     <div className="profile-info">
-                        <h4>Admin</h4>
-                        <p>Administrator</p>
+                        <h4>{user?.username}</h4>
+                        <p>{user?.role}</p>
                     </div>
 
-                    <ChevronDown size={16} />
-
                 </div>
+
+                {/* Logout */}
+                <button
+                    className="logout-button"
+                    onClick={handleLogout}
+                    title="Logout"
+                >
+                    <LogOut size={18} />
+                    Logout
+                </button>
 
             </div>
 
