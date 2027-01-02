@@ -1,4 +1,5 @@
 
+import { useContext } from 'react';
 import { NavLink } from 'react-router-dom';
 
 import {
@@ -10,7 +11,11 @@ import {
     Code
 } from 'lucide-react';
 
+import { AuthContext } from '../context/AuthContext';
+
 function Sidebar() {
+
+    const { user } = useContext(AuthContext);
 
     const menuItems = [
         {
@@ -35,6 +40,10 @@ function Sidebar() {
         }
     ];
 
+    const visibleMenuItems = menuItems.filter(item =>
+        item.name !== 'Users' || user?.role === 'ADMIN'
+    );
+
     return (
         <aside className="sidebar">
 
@@ -51,7 +60,7 @@ function Sidebar() {
 
                 <nav className="sidebar-nav">
 
-                    {menuItems.map((item) => {
+                    {visibleMenuItems.map((item) => {
 
                         const Icon = item.icon;
 
